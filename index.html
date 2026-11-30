@@ -4,158 +4,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Ma'am Lady!</title>
+<title>Happy Birthday, Lady!</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
+    margin: 0;
     min-height: 100vh;
-    font-family: Georgia, serif;
-    background: linear-gradient(135deg, #fff0f3, #ffe1e9, #fff7e9);
-    color: #79545e;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #ffe4ec, #fff7e8);
+    color: #75445a;
+    text-align: center;
     overflow-x: hidden;
 }
 
 .container {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-}
-
-.card {
-    width: 100%;
-    max-width: 650px;
-    padding: 40px 25px;
-    background: rgba(255,255,255,.9);
-    border-radius: 25px;
-    text-align: center;
-    box-shadow: 0 10px 40px rgba(160,90,100,.15);
-    position: relative;
-    z-index: 2;
-    animation: appear .8s ease;
-}
-
-@keyframes appear {
-    from {opacity: 0; transform: translateY(20px);}
-    to {opacity: 1; transform: translateY(0);}
+    width: min(92%, 850px);
+    margin: auto;
+    padding: 55px 15px;
 }
 
 h1 {
-    font-size: 34px;
-    color: #bd6680;
-    margin: 20px 0;
-}
-
-h2 {
-    color: #bd6680;
-    margin-bottom: 15px;
-}
-
-p {
-    line-height: 1.8;
+    color: #d45b87;
+    font-size: clamp(2.2rem, 7vw, 3.5rem);
+    margin-bottom: 10px;
 }
 
 .subtitle {
-    color: #98747c;
-    margin: 20px 0;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font: inherit;
+}
+
+.start-btn, .final-btn {
+    background: #d45b87;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    margin-top: 20px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px #d45b8744;
+    transition: .2s;
+}
+
+.start-btn:hover, .final-btn:hover {
+    transform: translateY(-3px);
+    background: #bd4774;
+}
+
+.gifts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 22px;
+    margin: 35px 0;
+}
+
+.gift {
+    background: #ffffffc9;
+    border: 2px solid #f5bfd2;
+    border-radius: 20px;
+    padding: 25px 15px;
+    min-height: 190px;
+    box-shadow: 0 8px 20px #a84b6b18;
+    transition: .25s;
+}
+
+.gift:hover {
+    transform: translateY(-7px) rotate(-1deg);
+}
+
+.gift-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.gift button {
+    background: #f6c2d5;
+    color: #75445a;
+    padding: 10px 17px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.gift button:hover {
+    background: #efa7c2;
+}
+
+.gift.opened {
+    background: #fff7fb;
+    border-color: #d45b87;
+}
+
+.gift.opened .gift-icon {
+    animation: pop .4s ease;
+}
+
+@keyframes pop {
+    50% { transform: scale(1.3) rotate(10deg); }
 }
 
 .hidden {
     display: none !important;
 }
 
-button {
-    border: none;
-    background: #d8879d;
-    color: white;
-    padding: 14px 25px;
-    border-radius: 30px;
-    font-size: 15px;
-    cursor: pointer;
-    transition: .3s;
-    margin: 10px 5px;
-}
-
-button:hover {
-    background: #b96780;
-    transform: translateY(-3px);
-}
-
-.main-gift {
-    font-size: 100px;
-    animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-    0%, 100% {transform: translateY(0);}
-    50% {transform: translateY(-15px);}
-}
-
-.gift-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin: 30px 0;
-}
-
-.gift {
-    background: #fff5f5;
-    border: 1px solid #f5d5dc;
-    border-radius: 18px;
-    padding: 20px 5px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.gift:hover {
-    transform: translateY(-8px);
-    background: #ffe8ed;
-    box-shadow: 0 8px 20px rgba(190,100,120,.15);
-}
-
-.gift-icon {
-    font-size: 55px;
-}
-
-.gift p {
-    font-size: 13px;
-    margin-top: 10px;
-    color: #a66b7c;
-}
-
 .message-box {
-    background: #fff7f1;
-    border: 1px solid #efd8c8;
-    border-radius: 18px;
+    background: white;
+    border-radius: 20px;
     padding: 25px;
-    margin: 20px 0;
-    line-height: 2;
+    margin: 25px auto;
+    max-width: 650px;
+    box-shadow: 0 8px 25px #a84b6b18;
+    line-height: 1.8;
     animation: appear .5s ease;
 }
 
-.message-box h2 {
-    color: #bd6680;
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.footer {
-    margin-top: 25px;
-    font-size: 12px;
-    color: #ae8791;
+.progress {
+    background: #f5c8d8;
+    height: 12px;
+    border-radius: 20px;
+    max-width: 500px;
+    margin: 15px auto;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: #d45b87;
+    width: 0%;
+    height: 100%;
+    transition: .4s;
+}
+
+.small {
+    font-size: .9rem;
+    color: #a36b83;
+}
+
+#finalMessage {
+    background: #fff;
+    border: 2px dashed #e99bb8;
+    border-radius: 22px;
+    padding: 30px 20px;
+    margin-top: 30px;
+    animation: appear .7s ease;
 }
 
 .confetti {
     position: fixed;
     top: -30px;
-    z-index: 10;
     pointer-events: none;
-    animation: fall 4s linear forwards;
+    z-index: 10;
+    animation: fall linear forwards;
 }
 
 @keyframes fall {
@@ -165,12 +177,10 @@ button:hover {
     }
 }
 
-@media(max-width: 480px) {
-    h1 {font-size: 27px;}
-    .card {padding: 30px 18px;}
-    .gift-container {gap: 8px;}
-    .gift {padding: 15px 3px;}
-    .gift-icon {font-size: 42px;}
+.footer {
+    margin-top: 45px;
+    font-size: .85rem;
+    color: #a36b83;
 }
 </style>
 </head>
@@ -178,225 +188,206 @@ button:hover {
 <body>
 
 <div class="container">
-<div class="card">
 
-<!-- WELCOME -->
-<section id="welcome">
+    <section id="welcome">
+        <div style="font-size:4rem;">🎂🎀🎁</div>
+        <h1>Happy Birthday, Lady!</h1>
 
-    <div class="main-gift">🎁</div>
-
-    <h1>A Birthday Surprise for Ma'am Lady!</h1>
-
-    <p class="subtitle">
-        Happy Birthday, Ma'am Lady! 🎂
-        <br><br>
-        Someone prepared a little birthday
-        surprise just for you.
-        <br><br>
-        Are you ready to unwrap your presents?
-    </p>
-
-    <button onclick="showGifts()">
-        Let's Open the Presents! 🎀
-    </button>
-
-    <p class="footer">
-        A little surprise made especially for your special day.
-    </p>
-
-</section>
-
-<!-- GIFT SELECTION -->
-<section id="gifts" class="hidden">
-
-    <h1>Choose Your Gift! 🎁</h1>
-
-    <p class="subtitle">
-        Three little presents are waiting for you.
-        <br>
-        Click each box to discover what's inside!
-    </p>
-
-    <div class="gift-container">
-
-        <div class="gift" onclick="openGift(1)">
-            <div class="gift-icon">🎁</div>
-            <p>Gift No. 1</p>
-        </div>
-
-        <div class="gift" onclick="openGift(2)">
-            <div class="gift-icon">🎀</div>
-            <p>Gift No. 2</p>
-        </div>
-
-        <div class="gift" onclick="openGift(3)">
-            <div class="gift-icon">🎁</div>
-            <p>Gift No. 3</p>
-        </div>
-
-    </div>
-
-    <div id="giftMessage" class="message-box hidden">
-        <h2 id="giftTitle"></h2>
-        <p id="giftText"></p>
-    </div>
-
-    <p id="progress">0 out of 3 gifts opened</p>
-
-    <button id="finishButton" class="hidden"
-        onclick="showFinal()">
-        See Your Final Surprise! 🎉
-    </button>
-
-</section>
-
-<!-- FINAL MESSAGE -->
-<section id="finalPage" class="hidden">
-
-    <div class="main-gift">🎂</div>
-
-    <h1>Happy Birthday, Ma'am Lady!</h1>
-
-    <div class="message-box">
-
-        <h2>A Special Birthday Wish 🌷</h2>
-
-        <p>
-            May your special day be filled with
-            happiness, laughter, and wonderful memories.
+        <p class="subtitle">
+            Today is your special day!<br>
+            I prepared something for you...
             <br><br>
-
-            Thank you for being one of the wonderful
-            people who make our school a brighter place.
-            Your dedication and kindness deserve
-            to be appreciated.
-            <br><br>
-
-            May you continue inspiring others,
-            achieving your dreams, and finding joy
-            in everything you do.
-            <br><br>
-
-            Wishing you good health, success,
-            peace, and countless blessings
-            in the year ahead.
-            <br><br>
-
-            Enjoy your special day!
+            Warning: This website contains silly jokes,
+            questionable gifts, and absolutely zero academic pressure. 😂
         </p>
 
+        <button class="start-btn" onclick="startSurprise()">
+            OPEN YOUR SURPRISE 🎁
+        </button>
+
+        <p class="small">Please proceed. No quizzes will be given. Promise. 😭</p>
+    </section>
+
+    <section id="surprise" class="hidden">
+
+        <h1>Your Birthday Gifts! 🎁</h1>
+        <p class="subtitle">
+            Three mysterious gifts are waiting for you.<br>
+            Click each one to reveal what's inside!
+        </p>
+
+        <p id="progressText">Gifts opened: 0 / 3</p>
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="gifts">
+
+            <div class="gift" id="gift1">
+                <span class="gift-icon">🎁</span>
+                <h3>Gift No. 1</h3>
+                <p>The Energy Pack</p>
+                <button onclick="openGift(1)">OPEN ME!</button>
+            </div>
+
+            <div class="gift" id="gift2">
+                <span class="gift-icon">🎁</span>
+                <h3>Gift No. 2</h3>
+                <p>The Teacher Survival Kit</p>
+                <button onclick="openGift(2)">OPEN ME!</button>
+            </div>
+
+            <div class="gift" id="gift3">
+                <span class="gift-icon">🎁</span>
+                <h3>Gift No. 3</h3>
+                <p>The Birthday Award</p>
+                <button onclick="openGift(3)">OPEN ME!</button>
+            </div>
+
+        </div>
+
+        <div id="giftMessage" class="message-box hidden"></div>
+
+        <div id="finalMessage" class="hidden">
+            <div style="font-size:3rem;">🏆🎂🎉</div>
+            <h1>CONGRATULATIONS, LADY!</h1>
+            <h2>You have unlocked LEVEL +1!</h2>
+
+            <p class="subtitle">
+                Another year older, wiser, and more fabulous! 😂
+            </p>
+
+            <p>
+                Happy Birthday, Lady! May your day be filled with happiness,
+                laughter, good health, and countless blessings.
+            </p>
+
+            <p>
+                May your coffee always be strong, your students always behave
+                (at least for five minutes), and your paperwork magically
+                finish itself. 😂
+            </p>
+
+            <p>
+                Thank you for being a wonderful person and for sharing your
+                kindness and positivity with the people around you.
+            </p>
+
+            <h2>Enjoy your special day! 💗</h2>
+            <p>And remember: aging is mandatory, growing up is optional! 😭</p>
+
+            <button class="final-btn" onclick="celebrate()">
+                ONE MORE CELEBRATION! 🎉
+            </button>
+        </div>
+
+    </section>
+
+    <div class="footer">
+        Made with laughter, appreciation, and a little bit of chaos. 💗
     </div>
 
-    <h2>🎁 🎊 🎂 🎀</h2>
-
-    <p class="subtitle">
-        Once again, Happy Birthday, Ma'am Lady!
-        <br>
-        You deserve all the wonderful things in life.
-    </p>
-
-    <button onclick="location.reload()">
-        Celebrate Again! 🎉
-    </button>
-
-    <p class="footer">
-        may you never lose the courage to pursue what you want to achieve(^-^). 
-        -R
-    </p>
-
-</section>
-
-</div>
 </div>
 
 <script>
-
-let openedGifts = [];
-
 const messages = {
-    1: {
-        title: "Gift No. 1 – Happiness! 🎉",
-        text: "May your days always be filled with laughter, beautiful memories, and countless reasons to smile. You deserve happiness today and every day!"
-    },
-
-    2: {
-        title: "Gift No. 2 – Appreciation! 🌷",
-        text: "Your dedication and kindness make a difference. May you always know how appreciated you are by the people around you. Thank you for being an inspiration!"
-    },
-
-    3: {
-        title: "Gift No. 3 – Blessings! ✨",
-        text: "May this new chapter bring you good health, success, exciting opportunities, and all the blessings your heart wishes for. Keep shining!"
-    }
+    1: `
+        <h2>⚡ UNLIMITED ENERGY PACK!</h2>
+        <p>Congratulations! You have received:</p>
+        <p>☕ Unlimited imaginary coffee<br>
+        🔋 A battery that never reaches 100%<br>
+        💤 An extra 3 hours of sleep (subject to approval)</p>
+        <p><b>Side effect:</b> May cause sudden dancing and random happiness.</p>
+        <p>Unfortunately, delivery is digital. Please don't look for the box. 😂</p>
+    `,
+    2: `
+        <h2>📚 TEACHER SURVIVAL KIT!</h2>
+        <p>Your kit includes:</p>
+        <p>🧘 Patience level: LEGENDARY<br>
+        👂 Ability to hear whispers from 10 meters away<br>
+        ☕ Invisible coffee for emergencies<br>
+        🪄 A magic wand to make everyone submit on time</p>
+        <p><b>Note:</b> The magic wand is currently out of stock. Sorry! 😭</p>
+    `,
+    3: `
+        <h2>🏆 OFFICIAL BIRTHDAY AWARD!</h2>
+        <p>This award is proudly presented to:</p>
+        <h2>LADY! 👑</h2>
+        <p>For successfully surviving another year of life, responsibilities,
+        unexpected plot twists, and probably a lot of paperwork!</p>
+        <p><b>Prize:</b> One year of extra blessings and unlimited reasons to smile.</p>
+        <p>Non-refundable. No exchanges. 😂</p>
+    `
 };
 
-function showSection(id) {
-    document.querySelectorAll('.card section').forEach(section => {
-        section.classList.add('hidden');
-    });
+let opened = [];
 
-    document.getElementById(id).classList.remove('hidden');
-}
-
-function showGifts() {
-    showSection('gifts');
-    confetti();
+function startSurprise() {
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("surprise").classList.remove("hidden");
+    confetti(18);
 }
 
 function openGift(number) {
-
-    if (!openedGifts.includes(number)) {
-        openedGifts.push(number);
+    if (opened.includes(number)) {
+        document.getElementById("giftMessage").innerHTML =
+            "<h2>HEY! 😂</h2><p>You already opened this gift! No cheating!</p>";
+        document.getElementById("giftMessage").classList.remove("hidden");
+        return;
     }
 
-    document.getElementById('giftTitle').textContent =
-        messages[number].title;
+    opened.push(number);
 
-    document.getElementById('giftText').textContent =
-        messages[number].text;
+    const gift = document.getElementById("gift" + number);
+    gift.classList.add("opened");
+    gift.querySelector(".gift-icon").textContent = "🎀";
+    gift.querySelector("button").textContent = "OPENED ✓";
 
-    document.getElementById('giftMessage').classList.remove('hidden');
+    const message = document.getElementById("giftMessage");
+    message.innerHTML = messages[number];
+    message.classList.remove("hidden");
 
-    document.getElementById('progress').textContent =
-        openedGifts.length + " out of 3 gifts opened";
+    document.getElementById("progressText").textContent =
+        "Gifts opened: " + opened.length + " / 3";
 
-    if (openedGifts.length === 3) {
-        document.getElementById('finishButton').classList.remove('hidden');
-        document.getElementById('progress').textContent =
-            "All presents opened! 🎉";
-    }
+    document.getElementById("progressFill").style.width =
+        (opened.length / 3 * 100) + "%";
 
-    confetti();
-}
+    confetti(12);
 
-function showFinal() {
-    showSection('finalPage');
-    confetti();
-}
-
-function confetti() {
-
-    const symbols = ['🎉', '✨', '🎊', '🎀', '🎁'];
-
-    for (let i = 0; i < 25; i++) {
-
-        const item = document.createElement('div');
-
-        item.className = 'confetti';
-
-        item.textContent =
-            symbols[Math.floor(Math.random() * symbols.length)];
-
-        item.style.left = Math.random() * 100 + 'vw';
-        item.style.fontSize = (15 + Math.random() * 20) + 'px';
-        item.style.animationDuration = (3 + Math.random() * 3) + 's';
-
-        document.body.appendChild(item);
-
-        setTimeout(() => item.remove(), 6500);
+    if (opened.length === 3) {
+        setTimeout(() => {
+            document.getElementById("finalMessage").classList.remove("hidden");
+            document.getElementById("finalMessage").scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+            confetti(45);
+        }, 900);
     }
 }
 
+function confetti(amount) {
+    const emojis = ["🎉", "✨", "🎊", "🎀", "🎁", "💗"];
+
+    for (let i = 0; i < amount; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.animationDuration = (2 + Math.random() * 3) + "s";
+        piece.style.fontSize = (15 + Math.random() * 18) + "px";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 5500);
+    }
+}
+
+function celebrate() {
+    confetti(80);
+    alert("HAPPY BIRTHDAY AGAIN, LADY! 🎂😂💗");
+}
 </script>
 
 </body>
