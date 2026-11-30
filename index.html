@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Birthday Surprise 💗</title>
+<title>Happy Birthday Lady 💗</title>
 
 <style>
 * {
@@ -15,31 +15,72 @@
 
 body {
     min-height: 100vh;
-    font-family: 'Georgia', serif;
-    background: linear-gradient(135deg, #ffe4ed, #fff0f5, #fbd5e5);
-    color: #8e3155;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffe1ec, #fff5f8, #f9d4e3);
+    color: #914361;
     overflow-x: hidden;
 }
 
 .container {
     min-height: 100vh;
     display: flex;
-    align-items: center;
     justify-content: center;
-    padding: 25px;
+    align-items: center;
+    padding: 20px;
 }
 
 .card {
-    background: rgba(255,255,255,0.85);
+    background: rgba(255,255,255,.9);
     width: 100%;
-    max-width: 500px;
-    padding: 40px 25px;
+    max-width: 520px;
+    padding: 35px 25px;
     border-radius: 25px;
     text-align: center;
-    box-shadow: 0 10px 40px rgba(190,80,120,0.15);
-    border: 1px solid white;
+    box-shadow: 0 12px 40px rgba(180,70,110,.16);
     position: relative;
     z-index: 2;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    font-size: 34px;
+    color: #cb5483;
+    margin: 18px 0;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.subtitle {
+    margin: 20px 0;
+    color: #99647b;
+}
+
+button {
+    border: none;
+    background: #d96f99;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #bc4d7d;
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
 }
 
 .heart {
@@ -48,111 +89,88 @@ body {
 }
 
 @keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-}
-
-h1 {
-    font-size: 32px;
-    margin: 20px 0;
-    color: #c44575;
-}
-
-.subtitle {
-    font-size: 16px;
-    line-height: 1.8;
-    color: #986078;
-    margin-bottom: 25px;
-}
-
-button {
-    background: #df7ca1;
-    color: white;
-    border: none;
-    padding: 14px 28px;
-    border-radius: 30px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
-    box-shadow: 0 5px 15px rgba(190,80,120,0.2);
-}
-
-button:hover {
-    background: #c65380;
-    transform: translateY(-3px);
-}
-
-.hidden {
-    display: none;
+    0%,100% {transform: scale(1);}
+    50% {transform: scale(1.15);}
 }
 
 .envelope {
-    font-size: 75px;
-    margin: 15px;
-    animation: heartbeat 2s infinite;
+    font-size: 90px;
+    cursor: pointer;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-12px);}
 }
 
 .letter {
-    background: #fff7fa;
-    border: 1px solid #f4ccdc;
+    background: #fff8fb;
+    border: 1px solid #f3c7d9;
     border-radius: 18px;
-    padding: 25px 20px;
-    margin: 20px 0;
+    padding: 25px;
     text-align: left;
-    line-height: 1.9;
-    color: #82506a;
+    line-height: 2;
+    margin-top: 20px;
+    color: #83536a;
 }
 
 .letter h2 {
     text-align: center;
-    color: #c44575;
+    color: #ca5483;
     margin-bottom: 15px;
 }
 
 .signature {
     text-align: right;
     margin-top: 20px;
-    color: #c44575;
+    color: #ca5483;
     font-style: italic;
 }
 
 .footer {
-    font-size: 12px;
     margin-top: 25px;
+    font-size: 12px;
     color: #b17b91;
 }
 
 .floating {
     position: fixed;
-    bottom: -30px;
-    font-size: 20px;
-    animation: floatUp 7s linear infinite;
+    bottom: -40px;
     pointer-events: none;
-    z-index: 1;
+    animation: floatUp 7s linear forwards;
+    z-index: 5;
 }
 
 @keyframes floatUp {
-    0% {
-        transform: translateY(0) rotate(0);
-        opacity: 0;
-    }
-    20% { opacity: 1; }
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+    0% {transform: translateY(0) rotate(0); opacity: 0;}
+    15% {opacity: 1;}
+    100% {transform: translateY(-110vh) rotate(360deg); opacity: 0;}
 }
 
-#finalMessage {
-    font-size: 20px;
-    color: #c44575;
+.photo-frame {
+    width: 100%;
+    height: 190px;
+    border: 2px dashed #e7a5bf;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #bb7895;
     margin-top: 20px;
-    line-height: 1.7;
+    background: #fff5f9;
+    overflow: hidden;
 }
 
-@media(max-width: 480px) {
-    h1 { font-size: 27px; }
-    .card { padding: 30px 20px; }
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media(max-width:480px) {
+    h1 {font-size: 29px;}
+    .card {padding: 30px 20px;}
 }
 </style>
 </head>
@@ -160,176 +178,210 @@ button:hover {
 <body>
 
 <div class="container">
-    <div class="card">
+<div class="card">
 
-        <!-- WELCOME PAGE -->
-        <section id="welcome">
-            <div class="heart">💗</div>
+<!-- WELCOME -->
+<section id="welcome">
 
-            <h1>A Little Surprise for You</h1>
+    <div class="heart">💗</div>
 
-            <p class="subtitle">
-                Hey, you! Someone has prepared
-                something special for your special day.
-                <br><br>
-                I hope this little surprise makes you smile.
-            </p>
+    <h1>A Special Day for Lady</h1>
 
-            <button onclick="openSurprise()">
-                Open Your Surprise 💌
-            </button>
+    <p class="subtitle">
+        Hey, Lady! 🌷
+        <br>
+        Someone has prepared a little surprise
+        just for you.
+        <br><br>
+        It's nothing grand, but it comes
+        with a sincere wish and a little
+        something from the heart.
+    </p>
 
-            <p class="footer">
-                Made with a little love and lots of wishes.
-            </p>
-        </section>
+    <button onclick="openSurprise()">
+        Open Your Surprise 💌
+    </button>
 
-        <!-- SURPRISE PAGE -->
-        <section id="surprise" class="hidden">
+    <p class="footer">A little website made just for you.</p>
 
-            <div class="envelope">💌</div>
+</section>
 
-            <h1>Happy Birthday! 🎂</h1>
+<!-- SURPRISE -->
+<section id="surprise" class="hidden">
 
-            <p class="subtitle">
-                Today is all about you.
-                But before anything else,
-                I have something to tell you...
-            </p>
+    <div class="envelope">💌</div>
 
-            <button onclick="openLetter()">
-                Read My Letter 💗
-            </button>
+    <h1>Happy Birthday, Lady! 🎂</h1>
 
-        </section>
+    <p class="subtitle">
+        Today is your special day.
+        <br>
+        I hope you're ready for a little
+        birthday surprise!
+    </p>
 
-        <!-- LETTER PAGE -->
-        <section id="letterPage" class="hidden">
+    <button onclick="openLetter()">
+        Open My Letter 💗
+    </button>
 
-            <div class="heart">🌷</div>
+</section>
 
-            <div class="letter">
-                <h2>Dear You, 💕</h2>
+<!-- LETTER -->
+<section id="letterPage" class="hidden">
 
-                Happy Birthday!
+    <div class="heart">🌷</div>
 
-                <br><br>
+    <div class="letter">
 
-                I hope your special day is filled
-                with happiness, laughter, and
-                beautiful memories.
+        <h2>Dear Lady, 💕</h2>
 
-                <br><br>
+        Happy Birthday!
 
-                I just want you to know that you
-                deserve all the good things life
-                has to offer.
+        <br><br>
 
-                <br><br>
+        I hope today brings you countless
+        reasons to smile and moments
+        that make your heart happy.
 
-                May your dreams come true,
-                your worries become lighter,
-                and your smile never fade.
+        <br><br>
 
-                <br><br>
+        May you achieve the dreams you've
+        been quietly working toward.
+        May life surprise you with beautiful
+        opportunities, genuine happiness,
+        and people who appreciate you.
 
-                I'm glad that someone as wonderful
-                as you exists.
+        <br><br>
 
-                <br><br>
+        I just want you to know that you
+        are someone worth appreciating.
+        There's something special about
+        your presence that makes an ordinary
+        day a little brighter.
 
-                Enjoy your special day.
-                Keep smiling and always take care
-                of yourself.
+        <br><br>
 
-                <div class="signature">
-                    With warm wishes,<br>
-                    Someone who thinks you're special 💗
-                </div>
-            </div>
+        Keep being the wonderful person
+        that you are. Never forget how
+        deserving you are of happiness.
 
-            <button onclick="showFinal()">
-                One Last Thing... 💝
-            </button>
+        <br><br>
 
-        </section>
+        Enjoy every moment of your birthday,
+        Lady. You deserve all the beautiful
+        things life has to offer.
 
-        <!-- FINAL SURPRISE -->
-        <section id="finalPage" class="hidden">
-
-            <div class="heart">❤️</div>
-
-            <h1>One Last Wish...</h1>
-
-            <p class="subtitle">
-                I hope this year brings you
-                closer to everything your heart desires.
-            </p>
-
-            <div id="finalMessage">
-                And maybe, just maybe...
-                <br>
-                I hope I get to see more of your smiles. 🥹
-            </div>
-
-            <br>
-
-            <p style="font-size: 35px;">🌹🎂💗</p>
-
-            <p class="footer">
-                Once again, Happy Birthday!
-                <br>
-                This little surprise was made just for you.
-            </p>
-
-        </section>
+        <div class="signature">
+            With warm wishes,<br>
+            Someone who thinks you're special 💗
+        </div>
 
     </div>
+
+    <button onclick="showFinal()">
+        One Last Surprise... 🎁
+    </button>
+
+</section>
+
+<!-- FINAL -->
+<section id="finalPage" class="hidden">
+
+    <div class="heart">❤️</div>
+
+    <h1>One Last Thing, Lady...</h1>
+
+    <p class="subtitle">
+        If there's one thing I wish for you,
+        it's that you never run out of
+        reasons to smile.
+    </p>
+
+    <div style="font-size:65px; margin:20px;">
+        🌹
+    </div>
+
+    <h2 style="color:#cb5483; margin:15px;">
+        You are someone special. 💗
+    </h2>
+
+    <p class="subtitle">
+        And maybe, just maybe...
+        <br>
+        I hope I get to be one of the reasons
+        behind your smiles someday.
+    </p>
+
+    <h1 style="font-size:28px;">
+        Happy Birthday, Lady! 🎂
+    </h1>
+
+    <p class="footer">
+        Made with a little courage and lots of care. 💌
+    </p>
+
+    <button onclick="location.reload()">
+        Read Again 💕
+    </button>
+
+</section>
+
+</div>
 </div>
 
 <script>
-function showSection(sectionId) {
+
+function showSection(id) {
     document.querySelectorAll('.card section').forEach(section => {
         section.classList.add('hidden');
     });
 
-    document.getElementById(sectionId).classList.remove('hidden');
+    document.getElementById(id).classList.remove('hidden');
 }
 
 function openSurprise() {
     showSection('surprise');
-    confettiHearts();
+    createHearts();
 }
 
 function openLetter() {
     showSection('letterPage');
-    confettiHearts();
+    createHearts();
 }
 
 function showFinal() {
     showSection('finalPage');
-    confettiHearts();
+    createHearts();
 }
 
-function confettiHearts() {
-    for (let i = 0; i < 20; i++) {
+function createHearts() {
+
+    const symbols = ['💗', '💕', '🌸', '❤️', '✨', '🌷'];
+
+    for (let i = 0; i < 25; i++) {
+
         setTimeout(() => {
-            const heart = document.createElement('div');
-            heart.className = 'floating';
-            heart.innerHTML = ['💗','💕','🌸','❤️','✨'][
-                Math.floor(Math.random() * 5)
-            ];
 
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration =
-                (4 + Math.random() * 4) + 's';
+            const item = document.createElement('div');
 
-            document.body.appendChild(heart);
+            item.className = 'floating';
 
-            setTimeout(() => heart.remove(), 8000);
-        }, i * 150);
+            item.textContent =
+                symbols[Math.floor(Math.random() * symbols.length)];
+
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.fontSize = (15 + Math.random() * 20) + 'px';
+            item.style.animationDuration = (4 + Math.random() * 4) + 's';
+
+            document.body.appendChild(item);
+
+            setTimeout(() => item.remove(), 8500);
+
+        }, i * 100);
+
     }
 }
+
 </script>
 
 </body>
